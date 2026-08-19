@@ -1,13 +1,7 @@
-# Integrasi Lembur Pekerja Dasar v7
+# Integrasi Lembur Pekerja Dasar v11
 
-Perubahan:
-- Halaman dan menu Dashboard & Monitoring dihapus.
-- Halaman dan menu ERD dihapus.
-
-Struktur utama:
-- Home / Overview
-- Business Process
-- End-to-End Simulation
-- Integration Architecture
-- Middleware Design
-- Implementation Timeline
+Update:
+- Disclaimer timeline diubah menjadi alert merah.
+- Ditegaskan bahwa timeline masih bersifat asumsi dan bukan timeline final.
+- Timeline final masih membutuhkan diskusi, konfirmasi, dan alignment dengan pihak-pihak terkait.
+- Struktur dua tabel Phase 1 dan Phase 2 tetap dipertahankan.
