@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="Integrasi Lembur Pekerja Dasar" name="description"/>
+<title>03. SPKL — Surat Perintah Kerja Lembur | Integrasi Lembur Pekerja Dasar</title>
+<link href="style.css" rel="stylesheet"/>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+<div class="brand">
+
+<div><div class="title">Integrasi Lembur<br/>Pekerja Dasar</div><div class="sub">Digital Solution Documentation</div></div>
+</div>
+<nav class="nav">
+<div class="nav-group">Overview</div>
+<a href="index.html"><span class="num">H</span><span>Home / Overview</span></a>
+<div class="nav-group">Business Process</div><a href="bp-vendor-worker.html"><span class="num">01</span><span>Vendor &amp; Worker Setup</span></a><a href="bp-attendance.html"><span class="num">02</span><span>Daily Attendance</span></a><a href="bp-spkl.html"><span class="num">03</span><span>SPKL</span></a><a href="bp-vpkl.html"><span class="num">04</span><span>VPKL</span></a><a href="bp-middleware.html"><span class="num">05</span><span>Middleware &amp; Mapping</span></a><a href="bp-elembur-approval.html"><span class="num">06</span><span>e-Lembur Approval BRI</span></a><a href="bp-reconciliation.html"><span class="num">07</span><span>Reconciliation &amp; BA</span></a><a href="bp-sipobri.html"><span class="num">08</span><span>SIPOBRI &amp; Payment</span></a>
+<div class="nav-group">System Design</div><a href="design-process.html"><span class="num">D1</span><span>End-to-End Process</span></a><a href="design-architecture.html"><span class="num">D2</span><span>Integration Architecture</span></a><a href="design-middleware.html"><span class="num">D3</span><span>Middleware Design</span></a><a href="design-timeline.html"><span class="num">D4</span><span>Implementation Timeline</span></a>
+</nav>
+</aside>
+<main class="main">
+<div class="topbar">
+<button aria-label="Buka menu" class="mobile-toggle" id="mobileToggle">☰ Menu</button>
+<div class="crumb">Business Process / 03. SPKL — Surat Perintah Kerja Lembur</div>
+
+</div>
+<h1 class="page-title">03. SPKL — Surat Perintah Kerja Lembur</h1>
+<section class="section"><h2>Process Objective</h2><p class="lead">Mendigitalisasi Surat Perintah Kerja Lembur sebelum pekerjaan lembur dilaksanakan.</p><div class="callout"><strong>Target:</strong> Mendigitalisasi Surat Perintah Kerja Lembur sebelum pekerjaan lembur dilaksanakan.</div></section>
+<section class="section"><h2>Business Process Flowchart</h2><p class="lead">Target flow proses pada solusi Integrasi Lembur Pekerja Dasar.</p><div class="flow-grid"><div class="flow-step"><div class="step-no">01</div><strong>Pekerja</strong><span>Mengajukan SPKL melalui Mobile Apps Attendance</span></div><div class="flow-step"><div class="step-no">02</div><strong>Approver Vendor</strong><span>Approval SPKL oleh supervisor vendor</span></div><div class="flow-step"><div class="step-no">03</div><strong>Middleware</strong><span>Validasi &amp; mapping Uker / approver BRI</span></div><div class="flow-step"><div class="step-no">04</div><strong>e-Lembur BRI</strong><span>Create approval task</span></div><div class="flow-step"><div class="step-no">05</div><strong>Approver BRI</strong><span>Approve / reject SPKL</span></div><div class="flow-step"><div class="step-no">06</div><strong>System</strong><span>SPKL Approved / Rejected</span></div></div></section>
+<section class="section"><h2>Business Rules</h2><p class="lead">Ketentuan utama yang harus dipenuhi pada proses ini.</p><div class="card"><ul class="rule-list"><li>SPKL dibuat sebelum pelaksanaan lembur.</li><li>SPKL wajib melalui approval vendor sebelum diteruskan ke approval BRI.</li><li>Middleware melakukan mapping Uker dan Approver BRI sebelum data dikirim ke e-Lembur.</li><li>Approval BRI dilakukan pada e-Lembur sesuai mekanisme yang berlaku.</li></ul></div></section>
+<section class="section"><h2>System Outputs</h2><p class="lead">Output utama yang dihasilkan oleh proses.</p><div class="grid grid-3"><div class="card"><div class="mini-label">Output</div><h3>SPKL Request</h3><p>Pengajuan perintah lembur.</p></div><div class="card"><div class="mini-label">Output</div><h3>Vendor Approval Status</h3><p>Status approval supervisor vendor.</p></div><div class="card"><div class="mini-label">Output</div><h3>BRI Approval Status</h3><p>Status approval SPKL di e-Lembur.</p></div></div></section>
+<div class="footer">Integrasi Lembur Pekerja Dasar — Digital Solution Documentation</div>
+</main>
+</div>
+<div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+<script src="script.js"></script>
+</body>
+</html>

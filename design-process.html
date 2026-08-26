@@ -1,217 +1,49 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>End-to-End Process | Integrasi Lembur Pekerja Dasar</title><style>
- :root{
- --bg:#f4f8fc;--panel:#ffffff;--ink:#15314b;--muted:#6c8298;--line:#d7e3ee;
- --primary:#0a52d6;--primary2:#1682ff;--accent:#2796ff;--accent2:#5bb3ff;
- --soft:#edf4ff;--soft2:#f3f8ff;--warn:#f6a21a;--danger:#d84c4c;--success:#2c9b63;
- --shadow:0 10px 26px rgba(10,82,214,.08)
-}
-*{box-sizing:border-box}html,body{margin:0;max-width:100%;overflow-x:hidden}body{font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}
-.layout{display:block;min-height:100vh}.sidebar{position:fixed;top:0;left:0;bottom:0;width:285px;height:100dvh;overflow-y:auto;overflow-x:hidden;background:linear-gradient(180deg,#0248c7 0%,#0a52d6 52%,#1b82ff 100%);color:white;padding:24px 18px;z-index:50;box-shadow:8px 0 24px rgba(2,72,199,.12)}
-.brand{font-weight:800;font-size:19px;line-height:1.35}.brand small{display:block;font-size:11px;font-weight:500;opacity:.72;margin-top:5px}.group{font-size:10px;text-transform:uppercase;letter-spacing:.14em;opacity:.58;margin:22px 10px 8px}.nav a{display:block;color:#f3f8ff;text-decoration:none;padding:10px 12px;border-radius:10px;font-size:13px;margin:3px 0;border-left:3px solid transparent;transition:.18s ease}.nav a:hover,.nav a.active{background:rgba(255,255,255,.16);border-left-color:#ffffff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
-.content{margin-left:285px;width:calc(100% - 285px);min-width:0;max-width:none;padding:34px 40px 55px}.crumb{font-size:12px;color:var(--muted)}.page-title{font-size:31px;margin:5px 0 4px}.lead{color:var(--muted);line-height:1.65;max-width:980px}
-.hero{background:linear-gradient(135deg,#0f4c81,#1d79a7 58%,#11a58f);border-radius:22px;padding:34px;color:white;box-shadow:var(--shadow);position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:360px;height:360px;border-radius:50%;right:-150px;top:-160px;background:rgba(255,255,255,.08)}.hero h1{font-size:39px;line-height:1.12;margin:9px 0 12px;max-width:900px}.hero p{max-width:980px;line-height:1.7;color:#e9f6fb}.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.badge{font-size:11px;padding:6px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.23);background:rgba(255,255,255,.12)}
-.section{margin:28px 0 38px}.section h2{font-size:23px;margin:0 0 7px}.section-intro{color:var(--muted);line-height:1.6;margin-bottom:15px}.grid{display:grid;gap:15px}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
-.card{background:white;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow);min-width:0}.card h3{margin:0 0 8px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:13px;line-height:1.58}.num{width:38px;height:38px;border-radius:11px;background:var(--soft);display:grid;place-items:center;font-weight:800;color:var(--primary);margin-bottom:10px}
-table{width:100%;table-layout:fixed;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}th,td{padding:12px 13px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:12.5px;overflow-wrap:anywhere}th{background:#edf5fa;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:#234a66}tr:last-child td{border-bottom:0}
-.flowchart{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:14px}.fc-step{background:#fff;border:1px solid #cbdde9;border-radius:14px;padding:14px;box-shadow:var(--shadow);min-width:0}.fc-step b{display:block;font-size:12.5px;margin-bottom:5px}.fc-step span{display:block;font-size:11.5px;color:var(--muted);line-height:1.5}.fc-step.actor{border-top:4px solid var(--primary2)}.fc-step.system{border-top:4px solid var(--accent);background:#f1fcf9}.fc-step.decision{border-top:4px solid var(--warn);background:#fffaf0}
-.note{border-left:4px solid var(--warn);background:#fffaf0;border-radius:10px;padding:13px 15px;font-size:12.5px;color:#705722}
-.compare{display:grid;grid-template-columns:1fr 80px 1fr;gap:15px;align-items:stretch}.compare-arrow{display:grid;place-items:center;font-size:34px;color:#7d9eb2}.pain{border-top:4px solid var(--danger)}.target{border-top:4px solid var(--success)}
-.system-map{display:grid;grid-template-columns:1.1fr .8fr 1fr .9fr;gap:14px;align-items:stretch}.sysbox{background:#fff;border:1px solid var(--line);border-radius:16px;padding:17px;box-shadow:var(--shadow);position:relative}.sysbox h3{margin:0 0 6px;font-size:15px}.sysbox p{font-size:12px;color:var(--muted);line-height:1.5;margin:0}.sysbox.primary{border-top:5px solid var(--accent2)}.sysbox.middleware{border-top:5px solid var(--accent)}.sysbox.bri{border-top:5px solid var(--primary2)}
-.kpi{font-size:27px;font-weight:800;color:var(--primary);margin:5px 0}.mini{font-size:11px;color:var(--muted)}.status{font-size:10px;font-weight:700;padding:4px 7px;border-radius:99px}.ok{background:#e7f7ef;color:#257e50}.warn{background:#fff3d6;color:#916800}.bad{background:#fdeceb;color:#ad3434}
-.sim{background:white;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow)}.sim-controls{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}.sim button{border:0;border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer}.btn-primary{background:var(--primary);color:white}.btn-soft{background:#edf4f8;color:var(--ink)}.sim-grid{display:grid;grid-template-columns:repeat(8,minmax(100px,1fr));gap:8px}.sim-step{padding:12px 10px;border:1px solid #dbe5ec;border-radius:12px;background:#f9fbfc;text-align:center;font-size:11px;line-height:1.35;transition:.25s}.sim-step.active{background:#e8faf4;border-color:#65cdb3;box-shadow:0 0 0 2px rgba(19,166,145,.08)}.sim-step.done{background:#eaf4fb;border-color:#9dc7dd}.sim-log{margin-top:14px;padding:12px;background:#f7f9fb;border-radius:10px;font-size:12px;color:var(--muted);min-height:40px}
-.imgref{background:#fff;border:1px solid var(--line);border-radius:15px;padding:14px;box-shadow:var(--shadow)}.imgref img{display:block;width:100%;max-height:470px;object-fit:contain;border-radius:10px;background:#fafafa}.imgref h3{margin:10px 0 5px;font-size:14px}.imgref p{font-size:12px;color:var(--muted);margin:0}
-.entity-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:15px}.entity{background:#fff;border:2px solid #bfd8e7;border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}.entity h3{margin:0;background:#eaf4fb;padding:11px 13px;font-size:13px}.entity ul{list-style:none;margin:0;padding:10px 13px}.entity li{font-size:11.5px;padding:5px 0;border-bottom:1px dashed #e5edf2}.entity li:last-child{border:0}.pk{font-weight:800;color:var(--primary)}.fk{font-weight:700;color:#138571}
-.appshell{background:#eef3f7;border:1px solid #dce6ed;border-radius:18px;padding:15px}.appbar{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 15px}.appgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;padding:18px}.appicon{background:white;border:1px solid var(--line);border-radius:16px;padding:16px;text-align:center;min-height:125px;display:flex;flex-direction:column;align-items:center;justify-content:center}.appglyph{width:50px;height:50px;border-radius:14px;background:linear-gradient(135deg,#e8f3fa,#e6faf5);display:grid;place-items:center;font-size:22px;margin-bottom:9px}.appicon b{font-size:12px}.appicon span{font-size:10.5px;color:var(--muted);line-height:1.4;margin-top:4px}
-.footer{text-align:center;font-size:11px;color:var(--muted);margin-top:45px}
-@media(max-width:1100px){.sidebar{width:240px}.content{margin-left:240px;width:calc(100% - 240px);padding:28px 24px}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}.system-map{grid-template-columns:repeat(2,minmax(0,1fr))}.sim-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:760px){.sidebar{position:relative;width:100%;height:auto;min-height:0;overflow:visible;padding:18px 16px}.content{margin-left:0;width:100%;padding:20px 16px 40px}.nav{display:grid;grid-template-columns:1fr 1fr;gap:4px}.group{grid-column:1/-1}.nav a{margin:0}.page-title{font-size:27px}.hero{padding:24px}.hero h1{font-size:30px}.g4,.g3,.g2,.system-map,.compare{grid-template-columns:1fr}.compare-arrow{transform:rotate(90deg)}.sim-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.appbar{align-items:flex-start;flex-direction:column}}
-@media(max-width:460px){.nav{grid-template-columns:1fr}.group{grid-column:1}.sim-grid{grid-template-columns:1fr}}
+<!DOCTYPE html>
 
-.svg-wrap{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow);overflow:auto}.svg-wrap svg{display:block;width:100%;height:auto;min-width:980px}.legend{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.legend span{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);background:#fff;border:1px solid var(--line);padding:7px 10px;border-radius:999px}.legend i{display:inline-block;width:16px;height:16px;border-radius:4px}.legend .l1{background:#062766}.legend .l2{background:#1ea1ff}.legend .l3{background:#f24b41;border-radius:50%}.legend .l4{background:#56b947;border-radius:50%}.callout{font-size:12px;color:var(--muted);line-height:1.6}.swim-notes .card{height:100%}
-.diagram-wrap{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow);overflow:auto}.diagram-wrap svg{display:block;width:100%;height:auto}.diagram-legend{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.diagram-legend span{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);background:#fff;border:1px solid var(--line);padding:7px 10px;border-radius:999px}.diagram-legend i{display:inline-block;width:18px;height:12px;border-radius:4px}.diagram-legend .start{background:#062b76;border-radius:999px;height:14px}.diagram-legend .process{background:#1e90ff}.diagram-legend .decision{background:#062b76;transform:rotate(45deg);width:12px;height:12px;border-radius:0}.diagram-legend .yes{background:#56b947;border-radius:50%;width:14px;height:14px}.diagram-legend .no{background:#ef4b4b;border-radius:50%;width:14px;height:14px}.lane-notes .card{height:100%}@media(max-width:760px){.diagram-wrap{padding:10px}}
-.process-explorer{
-  background:#fff;
-  border:1px solid var(--line);
-  border-radius:18px;
-  padding:18px;
-  box-shadow:var(--shadow);
-}
-.activity-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
-  gap:10px;
-}
-.activity-card{
-  appearance:none;
-  border:1px solid #d8e4ef;
-  background:#f9fbfd;
-  border-radius:13px;
-  padding:14px 12px;
-  cursor:pointer;
-  text-align:left;
-  color:var(--ink);
-  min-height:92px;
-  transition:.18s ease;
-}
-.activity-card:hover{
-  border-color:#8ebae1;
-  transform:translateY(-1px);
-  box-shadow:0 8px 18px rgba(15,76,129,.07);
-}
-.activity-card.active{
-  background:#edf5ff;
-  border-color:#0a52d6;
-  box-shadow:0 0 0 2px rgba(10,82,214,.08);
-}
-.activity-card b{
-  display:block;
-  font-size:13px;
-  margin-bottom:5px;
-}
-.activity-card span{
-  display:block;
-  font-size:11px;
-  color:var(--muted);
-  line-height:1.4;
-}
-.activity-detail{
-  margin-top:14px;
-  border-left:4px solid #0a52d6;
-  background:#f5f9ff;
-  border-radius:10px;
-  padding:14px 16px;
-  min-height:94px;
-}
-.activity-detail h3{
-  margin:0 0 6px;
-  font-size:15px;
-}
-.activity-detail p{
-  margin:0;
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.6;
-}
-.phase-badge{
-  display:inline-block;
-  font-size:10px;
-  font-weight:800;
-  color:#0a52d6;
-  background:#e8f1ff;
-  border:1px solid #c9ddff;
-  padding:4px 7px;
-  border-radius:999px;
-  margin-bottom:7px;
-}
-.phase-table td{
-  vertical-align:top;
-}
-.phase-title{
-  font-weight:800;
-  color:#0f4c81;
-}
-@media(max-width:760px){
-  .activity-grid{grid-template-columns:1fr 1fr}
-}
-@media(max-width:460px){
-  .activity-grid{grid-template-columns:1fr}
-}
-</style></head><body><div class="layout"><div class="sidebar"><div class="brand">Integrasi Lembur Pekerja Dasar<small>Digital Solution Documentation Portal</small></div><div class="nav"><div class="group">Overview</div><a class="" href="index.html">Home / Overview</a><div class="group">Business Process</div><a class="" href="bp-vendor-worker.html">01. Vendor & Worker Setup</a><a class="" href="bp-attendance.html">02. Daily Attendance</a><a class="" href="bp-overtime.html">03. Overtime Submission</a><a class="" href="bp-vendor-approval.html">04. Vendor Approval</a><a class="" href="bp-middleware.html">05. Middleware Processing</a><a class="" href="bp-elembur.html">06. BRI e-Lembur Approval</a><a class="" href="bp-payroll.html">07. Payroll & SIPOBRI</a><div class="group">System Design</div><a class="active" href="design-process.html">End-to-End Process</a><a class="" href="design-architecture.html">Integration Architecture</a><a class="" href="design-middleware.html">Middleware Design</a>
-<a class="" href="design-timeline.html">Implementation Timeline</a></div></div>
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="Integrasi Lembur Pekerja Dasar" name="description"/>
+<title>End-to-End Process | Integrasi Lembur Pekerja Dasar</title>
+<link href="style.css" rel="stylesheet"/>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+<div class="brand">
 
-<main class="content">
-<div class="crumb">Integrasi Lembur Pekerja Dasar</div>
+<div><div class="title">Integrasi Lembur<br/>Pekerja Dasar</div><div class="sub">Digital Solution Documentation</div></div>
+</div>
+<nav class="nav">
+<div class="nav-group">Overview</div>
+<a href="index.html"><span class="num">H</span><span>Home / Overview</span></a>
+<div class="nav-group">Business Process</div><a href="bp-vendor-worker.html"><span class="num">01</span><span>Vendor &amp; Worker Setup</span></a><a href="bp-attendance.html"><span class="num">02</span><span>Daily Attendance</span></a><a href="bp-spkl.html"><span class="num">03</span><span>SPKL</span></a><a href="bp-vpkl.html"><span class="num">04</span><span>VPKL</span></a><a href="bp-middleware.html"><span class="num">05</span><span>Middleware &amp; Mapping</span></a><a href="bp-elembur-approval.html"><span class="num">06</span><span>e-Lembur Approval BRI</span></a><a href="bp-reconciliation.html"><span class="num">07</span><span>Reconciliation &amp; BA</span></a><a href="bp-sipobri.html"><span class="num">08</span><span>SIPOBRI &amp; Payment</span></a>
+<div class="nav-group">System Design</div><a href="design-process.html"><span class="num">D1</span><span>End-to-End Process</span></a><a href="design-architecture.html"><span class="num">D2</span><span>Integration Architecture</span></a><a href="design-middleware.html"><span class="num">D3</span><span>Middleware Design</span></a><a href="design-timeline.html"><span class="num">D4</span><span>Implementation Timeline</span></a>
+</nav>
+</aside>
+<main class="main">
+<div class="topbar">
+<button aria-label="Buka menu" class="mobile-toggle" id="mobileToggle">☰ Menu</button>
+<div class="crumb">System Design / End-to-End Process</div>
+
+</div>
 <h1 class="page-title">End-to-End Process</h1>
-<div class="lead">Klik setiap activity untuk memahami detail fungsi, aktor, dan fase implementasinya.</div>
-
-<div class="section">
-  <div class="process-explorer">
-    <div class="activity-grid">
-      <button class="activity-card active" onclick="showActivity(0,this)"><b>Worker</b><span>Absensi & pengajuan lembur</span></button>
-      <button class="activity-card" onclick="showActivity(1,this)"><b>Vendor Approver</b><span>Approval vendor</span></button>
-      <button class="activity-card" onclick="showActivity(2,this)"><b>Middleware</b><span>Validation & mapping</span></button>
-      <button class="activity-card" onclick="showActivity(3,this)"><b>e-Lembur</b><span>Receive request</span></button>
-      <button class="activity-card" onclick="showActivity(4,this)"><b>BRI Approver</b><span>Approval BRI</span></button>
-      <button class="activity-card" onclick="showActivity(5,this)"><b>SIPOBRI</b><span>Calculate overtime</span></button>
-      <button class="activity-card" onclick="showActivity(6,this)"><b>Payroll</b><span>Payment basis</span></button>
-    </div>
-    <div class="activity-detail" id="activityDetail">
-      <span class="phase-badge">PHASE 1</span>
-      <h3>Worker — Absensi & Pengajuan Lembur</h3>
-      <p>Pekerja dasar menggunakan Prima Super Apps untuk absensi dan mengajukan lembur. Kapabilitas ini menjadi fokus utama implementasi Phase 1.</p>
-    </div>
-  </div>
-</div>
-
-<div class="section">
-  <h2>Process by Phase</h2>
-  <div class="grid g2">
-    <div class="card">
-      <span class="phase-badge">PHASE 1</span>
-      <h3>Vendor Application Rollout</h3>
-      <p>Prima Super Apps dapat digunakan seluruh pekerja dasar untuk absensi dan pengajuan lembur, termasuk approval oleh vendor. Pada fase ini belum ada integrasi Middleware, e-Lembur, maupun SIPOBRI.</p>
-    </div>
-    <div class="card">
-      <span class="phase-badge">PHASE 2</span>
-      <h3>BRI Integration</h3>
-      <p>Membangun Middleware, enhancement e-Lembur dan SIPOBRI, menjalankan end-to-end integration testing, UAT, dan Go-Live Phase 2.</p>
-    </div>
-  </div>
-</div>
-
+<div class="notice"><strong>Revised flow.</strong> SPKL dan VPKL masing-masing melalui approval vendor lalu approval BRI. Setelah VPKL approved, proses dilanjutkan dengan rekonsiliasi, pengajuan Berita Acara, approval BA di SIPOBRI, dan proses BJO.</div>
+<section class="section"><h2>High-Level End-to-End Flow</h2><div class="flow-grid"><div class="flow-step"><div class="step-no">01</div><strong>SPKL</strong><span>Pekerja membuat Surat Perintah Kerja Lembur.</span></div><div class="flow-step"><div class="step-no">02</div><strong>Approval Vendor</strong><span>Supervisor vendor menyetujui SPKL.</span></div><div class="flow-step"><div class="step-no">03</div><strong>Approval BRI</strong><span>Approver BRI menyetujui SPKL di e-Lembur.</span></div><div class="flow-step"><div class="step-no">04</div><strong>Actual Overtime (VPKL)</strong><span>Pekerja memilih SPKL lalu mengisi tanggal &amp; jam aktual.</span></div><div class="flow-step"><div class="step-no">05</div><strong>Approval VPKL Vendor</strong><span>Supervisor vendor menyetujui realisasi VPKL.</span></div><div class="flow-step"><div class="step-no">06</div><strong>Approval VPKL BRI</strong><span>Approver BRI menyetujui VPKL di e-Lembur.</span></div><div class="flow-step"><div class="step-no">07</div><strong>Reconciliation</strong><span>Admin RSO membandingkan Mobile Apps Attendance dan e-Lembur.</span></div><div class="flow-step"><div class="step-no">08</div><strong>Pengajuan Berita Acara</strong><span>BA dibuat di middleware setelah data match dan diajukan.</span></div><div class="flow-step"><div class="step-no">09</div><strong>Approval Berita Acara BRI</strong><span>Approval BA dilakukan di SIPOBRI.</span></div><div class="flow-step"><div class="step-no">10</div><strong>Proses BJO</strong><span>Generate lembur dan proses pembayaran BJO.</span></div></div></section>
+<section class="section"><h2>Swimlane Process</h2><p class="lead">Visualisasi target flow proses lembur end-to-end. Semua blok dibuat fit-to-page dan dapat membungkus otomatis pada layar yang lebih kecil.</p>
+<div class="swimlane">
+<div class="lane-row"><div class="lane-label">Pekerja / Mobile Apps Attendance</div><div class="lane-content"><span class="lane-chip">SPKL</span><span class="lane-arrow">→</span><span class="lane-chip">Pilih SPKL untuk VPKL</span><span class="lane-arrow">→</span><span class="lane-chip">Input tanggal &amp; jam aktual</span></div></div>
+<div class="lane-row"><div class="lane-label">Approver Vendor</div><div class="lane-content"><span class="lane-chip">Approval SPKL Vendor</span><span class="lane-arrow">→</span><span class="lane-chip">Approval VPKL Vendor</span></div></div>
+<div class="lane-row"><div class="lane-label">Middleware</div><div class="lane-content"><span class="lane-chip">Mapping Uker &amp; Approver</span><span class="lane-arrow">→</span><span class="lane-chip">Reconciliation</span><span class="lane-arrow">→</span><span class="lane-chip">Generate &amp; Submit BA</span></div></div>
+<div class="lane-row"><div class="lane-label">Approver BRI / e-Lembur</div><div class="lane-content"><span class="lane-chip">Approval SPKL BRI</span><span class="lane-arrow">→</span><span class="lane-chip">Approval VPKL BRI</span></div></div>
+<div class="lane-row"><div class="lane-label">SIPOBRI</div><div class="lane-content"><span class="lane-chip">Approval Berita Acara BRI</span><span class="lane-arrow">→</span><span class="lane-chip">Generate Lembur</span><span class="lane-arrow">→</span><span class="lane-chip">Proses BJO</span></div></div>
+</div></section>
+<section class="section"><h2>Critical Gate</h2><div class="callout"><strong>Gate:</strong> Berita Acara hanya dapat dibuat apabila rekonsiliasi data Mobile Apps Attendance dan e-Lembur telah selesai dan tidak terdapat mismatch.</div></section>
 <div class="footer">Integrasi Lembur Pekerja Dasar — Digital Solution Documentation</div>
 </main>
 </div>
-
-
-<script>
-const activityData = [
-  {
-    phase:'PHASE 1',
-    title:'Worker — Absensi & Pengajuan Lembur',
-    detail:'Pekerja dasar menggunakan Prima Super Apps untuk melakukan absensi harian dan membuat pengajuan lembur jika diperlukan. Pada Phase 1, proses ini sudah dapat digunakan oleh seluruh pekerja dasar tanpa integrasi ke sistem BRI.'
-  },
-  {
-    phase:'PHASE 1',
-    title:'Vendor Approver — Approval Lembur',
-    detail:'Pimpinan atau approver vendor mereview pengajuan lembur pekerja. Hanya pengajuan yang disetujui vendor yang nantinya dapat diteruskan ke proses integrasi pada Phase 2.'
-  },
-  {
-    phase:'PHASE 2',
-    title:'Middleware — Validation & Mapping',
-    detail:'Middleware menjadi penghubung antara Prima Super Apps dan sistem BRI. Fungsinya mencakup validasi payload, mapping vendor dan unit kerja BRI, mapping approver, transaction log, serta error/retry handling.'
-  },
-  {
-    phase:'PHASE 2',
-    title:'e-Lembur — Receive Overtime Request',
-    detail:'e-Lembur menerima data lembur yang telah lolos approval vendor dan proses middleware, lalu membentuk task approval untuk approver unit kerja BRI sesuai mekanisme existing.'
-  },
-  {
-    phase:'PHASE 2',
-    title:'BRI Approver — Overtime Approval',
-    detail:'Approver unit kerja BRI melakukan review dan approval menggunakan proses e-Lembur yang sudah berjalan. Hasil approval menjadi data lembur resmi untuk proses berikutnya.'
-  },
-  {
-    phase:'PHASE 2',
-    title:'SIPOBRI — Overtime Calculation',
-    detail:'Pada periode payroll, SIPOBRI menghitung total jam dan biaya lembur pekerja dasar berdasarkan data approved, upah, dan ketentuan lembur yang berlaku.'
-  },
-  {
-    phase:'PHASE 2',
-    title:'Payroll — Payment Basis',
-    detail:'Hasil perhitungan SIPOBRI menjadi dasar operasional untuk pembayaran biaya lembur pekerja dasar.'
-  }
-];
-function showActivity(index, el){
-  document.querySelectorAll('.activity-card').forEach(x=>x.classList.remove('active'));
-  el.classList.add('active');
-  const d = activityData[index];
-  document.getElementById('activityDetail').innerHTML =
-    '<span class="phase-badge">'+d.phase+'</span>'+
-    '<h3>'+d.title+'</h3>'+
-    '<p>'+d.detail+'</p>';
-}
-</script>
-
-</body></html>
+<div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+<script src="script.js"></script>
+</body>
+</html>

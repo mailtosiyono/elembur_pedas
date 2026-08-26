@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="Integrasi Lembur Pekerja Dasar" name="description"/>
+<title>07. Reconciliation &amp; Berita Acara | Integrasi Lembur Pekerja Dasar</title>
+<link href="style.css" rel="stylesheet"/>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+<div class="brand">
+
+<div><div class="title">Integrasi Lembur<br/>Pekerja Dasar</div><div class="sub">Digital Solution Documentation</div></div>
+</div>
+<nav class="nav">
+<div class="nav-group">Overview</div>
+<a href="index.html"><span class="num">H</span><span>Home / Overview</span></a>
+<div class="nav-group">Business Process</div><a href="bp-vendor-worker.html"><span class="num">01</span><span>Vendor &amp; Worker Setup</span></a><a href="bp-attendance.html"><span class="num">02</span><span>Daily Attendance</span></a><a href="bp-spkl.html"><span class="num">03</span><span>SPKL</span></a><a href="bp-vpkl.html"><span class="num">04</span><span>VPKL</span></a><a href="bp-middleware.html"><span class="num">05</span><span>Middleware &amp; Mapping</span></a><a href="bp-elembur-approval.html"><span class="num">06</span><span>e-Lembur Approval BRI</span></a><a href="bp-reconciliation.html"><span class="num">07</span><span>Reconciliation &amp; BA</span></a><a href="bp-sipobri.html"><span class="num">08</span><span>SIPOBRI &amp; Payment</span></a>
+<div class="nav-group">System Design</div><a href="design-process.html"><span class="num">D1</span><span>End-to-End Process</span></a><a href="design-architecture.html"><span class="num">D2</span><span>Integration Architecture</span></a><a href="design-middleware.html"><span class="num">D3</span><span>Middleware Design</span></a><a href="design-timeline.html"><span class="num">D4</span><span>Implementation Timeline</span></a>
+</nav>
+</aside>
+<main class="main">
+<div class="topbar">
+<button aria-label="Buka menu" class="mobile-toggle" id="mobileToggle">☰ Menu</button>
+<div class="crumb">Business Process / 07. Reconciliation &amp; Berita Acara</div>
+
+</div>
+<h1 class="page-title">07. Reconciliation &amp; Berita Acara</h1>
+<section class="section"><h2>Process Objective</h2><p class="lead">Memastikan data Mobile Apps Attendance dan e-Lembur konsisten sebelum Berita Acara lembur dibuat dan diajukan ke SIPOBRI.</p><div class="callout"><strong>Target:</strong> Memastikan data Mobile Apps Attendance dan e-Lembur konsisten sebelum Berita Acara lembur dibuat dan diajukan ke SIPOBRI.</div></section>
+<section class="section"><h2>Business Process Flowchart</h2><p class="lead">Target flow proses pada solusi Integrasi Lembur Pekerja Dasar.</p><div class="flow-grid"><div class="flow-step"><div class="step-no">01</div><strong>Admin RSO</strong><span>Open reconciliation period</span></div><div class="flow-step"><div class="step-no">02</div><strong>Middleware</strong><span>Load Mobile Apps Attendance &amp; e-Lembur data</span></div><div class="flow-step"><div class="step-no">03</div><strong>Middleware</strong><span>Compare / reconcile data</span></div><div class="flow-step"><div class="step-no">04</div><strong>Admin RSO</strong><span>Review match / mismatch</span></div><div class="flow-step"><div class="step-no">05</div><strong>Middleware</strong><span>Generate Berita Acara</span></div><div class="flow-step"><div class="step-no">06</div><strong>Admin RSO</strong><span>Review Berita Acara</span></div><div class="flow-step"><div class="step-no">07</div><strong>Admin RSO</strong><span>Submit pengajuan approval BA</span></div><div class="flow-step"><div class="step-no">08</div><strong>Middleware</strong><span>Send BA to SIPOBRI</span></div></div></section>
+<section class="section"><h2>Reconciliation Decision</h2><p class="lead">Middleware menampilkan hasil perbandingan agar RSO dapat memastikan tidak ada selisih sebelum BA dibuat.</p><div class="decision-grid"><div class="decision ok"><strong>✓ MATCH / SESUAI</strong><span>Dapat dilanjutkan ke pembuatan Berita Acara.</span></div><div class="decision warn"><strong>! MISMATCH / SELISIH</strong><span>Pengajuan BA diblokir sampai data selesai ditindaklanjuti.</span></div></div></section>
+<section class="section"><h2>Business Rules</h2><p class="lead">Ketentuan utama yang harus dipenuhi pada proses ini.</p><div class="card"><ul class="rule-list"><li>Rekonsiliasi dilakukan oleh Admin Regional Service Officer (RSO).</li><li>Sumber data yang dibandingkan adalah Mobile Apps Attendance dan e-Lembur.</li><li>Berita Acara hanya dapat dibuat jika rekonsiliasi selesai dan tidak terdapat mismatch.</li><li>Jika terdapat selisih, data harus dikoreksi atau ditindaklanjuti sebelum BA dapat dibuat.</li><li>Approval BA tidak dilakukan di middleware; middleware hanya membuat dan mengirim pengajuan BA ke SIPOBRI.</li></ul></div></section>
+<section class="section"><h2>System Outputs</h2><p class="lead">Output utama yang dihasilkan oleh proses.</p><div class="grid grid-3"><div class="card"><div class="mini-label">Output</div><h3>Reconciliation Result</h3><p>Status match/mismatch per data.</p></div><div class="card"><div class="mini-label">Output</div><h3>Berita Acara</h3><p>Dokumen/data BA hasil rekonsiliasi.</p></div><div class="card"><div class="mini-label">Output</div><h3>BA Submission</h3><p>Pengajuan approval BA ke SIPOBRI.</p></div></div></section>
+<div class="footer">Integrasi Lembur Pekerja Dasar — Digital Solution Documentation</div>
+</main>
+</div>
+<div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="Integrasi Lembur Pekerja Dasar" name="description"/>
+<title>06. e-Lembur Approval BRI | Integrasi Lembur Pekerja Dasar</title>
+<link href="style.css" rel="stylesheet"/>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+<div class="brand">
+
+<div><div class="title">Integrasi Lembur<br/>Pekerja Dasar</div><div class="sub">Digital Solution Documentation</div></div>
+</div>
+<nav class="nav">
+<div class="nav-group">Overview</div>
+<a href="index.html"><span class="num">H</span><span>Home / Overview</span></a>
+<div class="nav-group">Business Process</div><a href="bp-vendor-worker.html"><span class="num">01</span><span>Vendor &amp; Worker Setup</span></a><a href="bp-attendance.html"><span class="num">02</span><span>Daily Attendance</span></a><a href="bp-spkl.html"><span class="num">03</span><span>SPKL</span></a><a href="bp-vpkl.html"><span class="num">04</span><span>VPKL</span></a><a href="bp-middleware.html"><span class="num">05</span><span>Middleware &amp; Mapping</span></a><a href="bp-elembur-approval.html"><span class="num">06</span><span>e-Lembur Approval BRI</span></a><a href="bp-reconciliation.html"><span class="num">07</span><span>Reconciliation &amp; BA</span></a><a href="bp-sipobri.html"><span class="num">08</span><span>SIPOBRI &amp; Payment</span></a>
+<div class="nav-group">System Design</div><a href="design-process.html"><span class="num">D1</span><span>End-to-End Process</span></a><a href="design-architecture.html"><span class="num">D2</span><span>Integration Architecture</span></a><a href="design-middleware.html"><span class="num">D3</span><span>Middleware Design</span></a><a href="design-timeline.html"><span class="num">D4</span><span>Implementation Timeline</span></a>
+</nav>
+</aside>
+<main class="main">
+<div class="topbar">
+<button aria-label="Buka menu" class="mobile-toggle" id="mobileToggle">☰ Menu</button>
+<div class="crumb">Business Process / 06. e-Lembur Approval BRI</div>
+
+</div>
+<h1 class="page-title">06. e-Lembur Approval BRI</h1>
+<section class="section"><h2>Process Objective</h2><p class="lead">Menyediakan menu kerja bagi Approver BRI untuk memproses approval SPKL dan VPKL yang diterima dari middleware.</p><div class="callout"><strong>Target:</strong> Menyediakan menu kerja bagi Approver BRI untuk memproses approval SPKL dan VPKL yang diterima dari middleware.</div></section>
+<section class="section"><h2>Business Process Flowchart</h2><p class="lead">Target flow proses pada solusi Integrasi Lembur Pekerja Dasar.</p><div class="flow-grid"><div class="flow-step"><div class="step-no">01</div><strong>Approver BRI</strong><span>Open e-Lembur approval menu</span></div><div class="flow-step"><div class="step-no">02</div><strong>e-Lembur BRI</strong><span>Display pending SPKL / VPKL</span></div><div class="flow-step"><div class="step-no">03</div><strong>Approver BRI</strong><span>Review detail request</span></div><div class="flow-step"><div class="step-no">04</div><strong>Approver BRI</strong><span>Approve / Reject</span></div><div class="flow-step"><div class="step-no">05</div><strong>e-Lembur BRI</strong><span>Update approval status</span></div><div class="flow-step"><div class="step-no">06</div><strong>Middleware</strong><span>Receive approval result / status</span></div></div></section>
+<section class="section"><h2>Approval Scope</h2><p class="lead">Satu menu approval e-Lembur dapat memuat dua jenis transaksi sesuai tahapan lembur.</p><div class="grid grid-2"><div class="card"><div class="mini-label">Before Overtime</div><h3>SPKL Approval</h3><p>Approver BRI melakukan review dan keputusan terhadap Surat Perintah Kerja Lembur yang sudah disetujui vendor.</p></div><div class="card"><div class="mini-label">After Overtime</div><h3>VPKL Approval</h3><p>Approver BRI melakukan review dan keputusan terhadap aktual lembur yang sudah disetujui vendor.</p></div></div></section>
+<section class="section"><h2>Business Rules</h2><p class="lead">Ketentuan utama yang harus dipenuhi pada proses ini.</p><div class="card"><ul class="rule-list"><li>Hanya transaksi yang telah melewati approval vendor dan berhasil dipetakan middleware yang masuk ke daftar approval BRI.</li><li>Approver BRI dapat membedakan jenis transaksi SPKL dan VPKL.</li><li>Keputusan approve/reject harus memiliki audit trail.</li><li>Status hasil approval harus dapat diterima kembali oleh middleware untuk monitoring dan proses berikutnya.</li></ul></div></section>
+<section class="section"><h2>System Outputs</h2><p class="lead">Output utama yang dihasilkan oleh proses.</p><div class="grid grid-3"><div class="card"><div class="mini-label">Output</div><h3>Approval Worklist</h3><p>Daftar SPKL/VPKL yang menunggu keputusan.</p></div><div class="card"><div class="mini-label">Output</div><h3>Approval Result</h3><p>Status approve/reject beserta timestamp.</p></div><div class="card"><div class="mini-label">Output</div><h3>Audit Trail</h3><p>Riwayat keputusan Approver BRI.</p></div></div></section>
+<div class="footer">Integrasi Lembur Pekerja Dasar — Digital Solution Documentation</div>
+</main>
+</div>
+<div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+<script src="script.js"></script>
+</body>
+</html>
