@@ -11,4 +11,17 @@
   if(toggle) toggle.addEventListener('click',()=>{sidebar.classList.toggle('open'); backdrop.classList.toggle('show');});
   if(backdrop) backdrop.addEventListener('click',close);
   window.addEventListener('resize',()=>{if(window.innerWidth>920) close();});
+
+  const topbar=document.querySelector('.topbar');
+  if(topbar){
+    const logout=document.createElement('button');
+    logout.type='button';
+    logout.className='logout-btn';
+    logout.textContent='Logout';
+    logout.addEventListener('click',()=>{
+      sessionStorage.removeItem('elembur_doc_authenticated');
+      location.replace('login.html');
+    });
+    topbar.appendChild(logout);
+  }
 })();
